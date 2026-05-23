@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Globalización - Revista Digital</title>
+    <style>
+        /* Paleta de Colores: Rojo (#E50914) y Negro (#111) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #111111;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #000000;
+            border-bottom: 4px solid #E50914;
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            color: #E50914;
+            margin: 0;
+            font-size: 2.5em;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            color: #cccccc;
+            margin: 5px 0 0 0;
+            font-style: italic;
+        }
+
+        .share-container {
+            background-color: #1a1a1a;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .btn-share {
+            background-color: #E50914;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .btn-share:hover {
+            background-color: #b20710;
+        }
+
+        .share-link-box {
+            margin-top: 10px;
+            display: none;
+            color: #cccccc;
+        }
+
+        .share-link-box input {
+            background-color: #000;
+            color: #fff;
+            border: 1px solid #E50914;
+            padding: 5px;
+            width: 60%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .intro-banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1526470608268-f674ce90ebd4?auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            border-left: 8px solid #E50914;
+            padding: 30px;
+            margin-bottom: 40px;
+            border-radius: 4px;
+        }
+
+        .intro-banner h2 {
+            color: #E50914;
+            margin-top: 0;
+        }
+
+        /* Secciones de la Revista */
+        .magazine-section {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .magazine-section h2 {
+            color: #E50914;
+            border-bottom: 2px solid #E50914;
+            padding-bottom: 8px;
+            margin-top: 0;
+            text-transform: uppercase;
+            font-size: 1.5em;
+        }
+
+        .badge-page {
+            background-color: #E50914;
+            color: #fff;
+            padding: 3px 8px;
+            font-size: 0.8em;
+            font-weight: bold;
+            border-radius: 3px;
+            float: right;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        ul {
+            list-style-type: square;
+            padding-left: 20px;
+        }
+
+        ul li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-quote {
+            background-color: #000000;
+            border-left: 4px solid #E50914;
+            padding: 15px;
+            font-style: italic;
+            margin: 15px 0;
+        }
+
+        footer {
+            background-color: #000000;
+            color: #888888;
+            text-align: center;
+            padding: 30px;
+            border-top: 4px solid #E50914;
+            margin-top: 60px;
+            font-size: 0.9em;
+        }
+
+        footer strong {
+            color: #E50914;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Globalización</h1>
+        <p>Ciencias Sociales: Otra Mirada del Mundo - Una vista diferente de la sociedad</p>
+    </header>
+
+    <div class="share-container">
+        <button class="btn-share" onclick="compartirPagina()">🔗 Compartir esta Revista Digital</button>
+        <div id="linkBox" class="share-link-box">
+            <p>¡Copia y comparte este link con tus amigos y redes sociales!</p>
+            <input type="text" id="shareUrl" readonly>
+            <button class="btn-share" style="padding: 5px 10px; font-size: 0.85em;" onclick="copiarLink()">Copiar</button>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="intro-banner">
+            <h2>Introducción a la Revista</h2>
+            <p>En la sociedad actual, la globalización se ha convertido en un fenómeno que conecta a los países, las culturas y a personas. Gracias a los avances tecnológicos, hoy la información, productos e ideas pueden llegar hasta el otro lado del mundo.</p>
+            <p>Esta plataforma digital analiza la relación entre la globalización, la identidad personal y la vida comunitaria, con el objetivo de comprender sus pros y contras dentro de la sociedad.</p>
+        </div>
+
+        <div class="magazine-section">
+            <span class="badge-page">Págs. 2-3</span>
+            <h2>La Vista de un Profesional</h2>
+            <h3>¿Qué opina uno de los mejores fiscales de México?</h3>
+            <p>Entrevista al <strong>Mtro. Carlos Manuel Lamadrid Márquez</strong>, abogado fiscal y contador público en Oaxaca, reconocido por la revista <em>Defensa Fiscal</em>.</p>
+            
+            <div class="highlight-quote">
+                "La globalización es la interconexión creciente de la vida social, política y cultural en todo el mundo... Su impacto más crítico es la división social basada en la movilidad: élites con libertad global frente a poblaciones atrapadas en lo local."
+            </div>
+            
+            <p><strong>Sobre la identidad:</strong> Explica que se configura una identidad basada en el consumo y la inmediatez: los individuos pasan de "vivir para trabajar" a "vivir para consumir".</p>
+        </div>
+
+        <div class="magazine-section">
+            <span class="badge-page">Págs. 4-6</span>
+            <h2>Sociedad y sus Clasificaciones</h2>
+            <p>La sociedad es una agrupación de individuos que se rigen por normas comunes, comparten una cultura y cuentan con formas de comunicación y cooperación.</p>
+            
+            <div class="highlight-quote">
+                "El hombre es un animal social por naturaleza, y el que vive fuera de la sociedad por naturaleza y no por azar, es un ser degradado o un ser superior al hombre." <br>&mdash; Aristóteles
+            </div>
+
+            <h3>Tipos de Sociedades (Gerhard Lenski):</h3>
+            <ul>
+                <li><strong>Sociedades cazadoras y recolectoras:</strong> Dedicadas a cazar animales y recolectar alimentos silvestres.</li>
+                <li><strong>Sociedades agrarias y de pastores:</strong> Nacidas hace 12 mil años gracias a la Revolución Neolítica y avances tecnológicos.</li>
+                <li><strong>Sociedades agrarias y estados tradicionales:</strong> Surgidas hace 5 y 6 mil años en Oriente Medio con la invención de la rueda, la escritura y el uso de metales.</li>
+            </ul>
+        </div>
+
+        <div class="magazine-section">
+            <span class="badge-page">Págs. 7-9</span>
+            <h2>Socialización e Identidad</h2>
+            <div class="grid-2">
+                <div>
+                    <h3>Procesos de Socialización</h3>
+                    <p>Es un proceso continuo de por vida mediante el cual nos relacionamos con los elementos socioculturales (creencias, valores, normas). Se clasifica en:</p>
+                    <ul>
+                        <li><strong>Primaria:</strong> Inicia en el seno familiar, estructurando nuestra identidad y valores esenciales.</li>
+                        <li><strong>Secundaria:</strong> El individuo comienza a integrarse y desenvolverse plenamente en grupos sociales externos.</li>
+                        <li><strong>Terciaria (Resocialización):</strong> Ocurre cuando alguien se desvía de la norma y pasa por un proceso de readaptación.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Construcción de la Identidad</h3>
+                    <p>La identidad es el conjunto de rasgos que caracteriza a un individuo frente a los demás. Se construye socialmente basándose en el origen, la familia y el entorno social, permitiendo que seamos individuos socialmente responsables para la convivencia real.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="magazine-section">
+            <span class="badge-page">Págs. 10-16</span>
+            <h2>Pros, Contras y Dimensiones</h2>
+            <p>La globalización va más allá de la economía; es un proceso social, político y cultural que atraviesa todas las dimensiones de la vida.</p>
+            
+            <div class="grid-2">
+                <div>
+                    <h3 style="color: #4cd137;">Ventajas</h3>
+                    <ul>
+                        <li>Mayor intercambio cultural.</li>
+                        <li>Acceso a tecnología y conocimiento.</li>
+                        <li>Crecimiento del comercio internacional.</li>
+                        <li>Más oportunidades económicas.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="color: #ff4757;">Desventajas</h3>
+                    <ul>
+                        <li>Aumento de desigualdades económicas.</li>
+                        <li>Pérdida de identidades culturales locales.</li>
+                        <li>Dependencia extrema entre países.</li>
+                        <li>Afectaciones negativas en empleos locales.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Las 5 Dimensiones Esenciales:</h3>
+            <ul>
+                <li><strong>Económica:</strong> Integración de economías nacionales y libre flujo de capitales.</li>
+                <li><strong>Cultural:</strong> Intercambio global de valores y tradiciones.</li>
+                <li><strong>Tecnológica:</strong> Acceso masivo a internet y medios informativos a nivel global.</li>
+                <li><strong>Ambiental:</strong> Interconexión mundial ante desafíos y crisis ecológicas.</li>
+                <li><strong>Social:</strong> Interconexión de personas e intercambio de ideas en todo el planeta.</li>
+            </ul>
+        </div>
+
+        <div class="magazine-section">
+            <span class="badge-page">Págs. 17-20</span>
+            <h2>Teorías: El Funcionalismo</h2>
+            <p>Esta corriente (Comte, Durkheim, Parsons, Luhmann) concibe a la sociedad como un organismo vivo donde las instituciones operan como órganos vitales que trabajan en armonía para mantener la estabilidad del sistema dinámico frente a las crisis mundiales.</p>
+            
+            <h3>Glosario de Términos</h3>
+            <ul>
+                <li><strong>Globalización:</strong> Proceso por el cual los mercados adquieren dimensión mundial, dependiendo más del exterior y menos de la regulación de gobiernos locales.</li>
+                <li><strong>Funcionalismo:</strong> Teoría social que establece que cada aspecto o institución cumple un propósito indispensable para el mantenimiento de la sociedad.</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <footer>
+        <p><strong>Créditos del Equipo Editorial:</strong></p>
+        <p>Evan Edison Cervantes Lira | Paola Anahí Guzmán Cisneros | Vianni Constanza Lamadrid Jiménez</p>
+        <p>Andrea López Antonio | Miranda Martínez Ruiz | Ana Samara Méndez Ramos | Kinereth Yussei Sánchez Hernández</p>
+        <p>&copy; 2026 Revista Globalización - Las La Salle Oaxaca. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Configura automáticamente el link actual de la página para compartir de forma masiva
+        window.onload = function() {
+            document.getElementById('shareUrl').value = window.location.href;
+        }
+
+        function compartirPagina() {
+            var box = document.getElementById('linkBox');
+            if (box.style.display === 'none' || box.style.display === '') {
+                box.style.display = 'block';
+            } else {
+                box.style.display = 'none';
+            }
+        }
+
+        function copiarLink() {
+            var copyText = document.getElementById("shareUrl");
+            copyText.select();
+            copyText.setSelectionRange(0, 99999); // Para dispositivos móviles
+            navigator.clipboard.writeText(copyText.value);
+            alert("¡Link copiado con éxito! Ya puedes enviarlo a tus grupos o redes sociales.");
+        }
+    </script>
+</body>
+</html>
